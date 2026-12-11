@@ -1,0 +1,37 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/TicoDriver.Api/TicoDriver.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/TicoDriver.BuildingBlocks/TicoDriver.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Billing/">
+    <Project Path="src/Modules/Billing/TicoDriver.Billing.Application/TicoDriver.Billing.Application.csproj" />
+    <Project Path="src/Modules/Billing/TicoDriver.Billing.Contracts/TicoDriver.Billing.Contracts.csproj" />
+    <Project Path="src/Modules/Billing/TicoDriver.Billing.Domain/TicoDriver.Billing.Domain.csproj" />
+    <Project Path="src/Modules/Billing/TicoDriver.Billing.Infrastructure/TicoDriver.Billing.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/">
+    <Project Path="src/Modules/Core/TicoDriver.Core.Application/TicoDriver.Core.Application.csproj" />
+    <Project Path="src/Modules/Core/TicoDriver.Core.Contracts/TicoDriver.Core.Contracts.csproj" />
+    <Project Path="src/Modules/Core/TicoDriver.Core.Domain/TicoDriver.Core.Domain.csproj" />
+    <Project Path="src/Modules/Core/TicoDriver.Core.Infrastructure/TicoDriver.Core.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/TicoDriver.Identity.Application/TicoDriver.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/TicoDriver.Identity.Contracts/TicoDriver.Identity.Contracts.csproj" />
+    <Project Path="src/Modules/Identity/TicoDriver.Identity.Domain/TicoDriver.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/TicoDriver.Identity.Infrastructure/TicoDriver.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/TicoDriver.Notifications.Application/TicoDriver.Notifications.Application.csproj" />
+    <Project Path="src/Modules/Notifications/TicoDriver.Notifications.Contracts/TicoDriver.Notifications.Contracts.csproj" />
+    <Project Path="src/Modules/Notifications/TicoDriver.Notifications.Domain/TicoDriver.Notifications.Domain.csproj" />
+    <Project Path="src/Modules/Notifications/TicoDriver.Notifications.Infrastructure/TicoDriver.Notifications.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TicoDriver.ArchitectureTests/TicoDriver.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

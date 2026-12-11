@@ -123,15 +123,26 @@ erDiagram
         bool IsCorrect
     }
 ```
+Decisiones del dueño aplicadas:
+- **Categoría:** al ingresar, la persona elige si practica para automóvil o para moto (manuales distintos). Los capítulos de
+  moto se cargan después, pero el modelo ya incluye `Category`. La elección se guarda en el perfil (`core.StudyProfile`).
+- **Resultados:** de cada examen y simulacro se conservan solo los **3 mejores intentos** por persona (`ExamAttempt`),
+  para comparar avance. Al registrar un intento nuevo, se borra el peor si ya hay tres.
+- **Tutor IA:** se guarda un banco de **preguntas frecuentes** (`TutorFaq`: pregunta normalizada, respuesta, cita de
+  capítulo y página, veces consultada). Antes de llamar al modelo se busca ahí, para no gastar tokens. No se guarda el texto
+  de cada consulta ni datos del usuario; solo el conteo y los tokens en `TutorUsage`. Toda respuesta del banco se genera
+  desde el manual y se revisa antes de reutilizarse.
+
 Otras tablas de `core`, para el siguiente paso: `Exam`, `ExamAttempt` y `AttemptAnswer` (exámenes y simulacros),
-`TutorUsage` (consultas diarias y tokens del tutor IA) y los fragmentos del manual para el RAG. `ContentStatus`
+`TutorUsage`, `TutorFaq` y los fragmentos del manual para el RAG. `ContentStatus`
 es borrador, revisado o validado: solo lo validado se publica. La respuesta correcta sale de `IsCorrect`, nunca de la IA.
 
 ## Esquema `notifications`
 `EmailMessage` (destinatario, plantilla, estado, fecha de envío) y `OutboxMessage` para los eventos entre módulos.
 Cada módulo tendrá su propia tabla `OutboxMessage` en su esquema.
 
-## Preguntas para el dueño
-1. ¿El resultado de los exámenes y simulacros se guarda por intento (historial completo) o solo el mejor?
-2. ¿Los capítulos de moto van en las mismas tablas con `Category`, como indica CLAUDE.md?
-3. ¿Se guarda el historial de consultas al tutor (texto) o solo el conteo y los tokens? Guardar texto implica datos personales.
+## Pendiente de decisión del dueño: cédula al registrarse
+El dueño quiere pedir la identificación **al registrarse** para evitar cuentas duplicadas (es única por persona).
+CLAUDE.md §5 dice lo contrario: se pide al pagar, y solo lo necesario (Ley 8968). Hasta confirmar, el modelo sigue como está.
+Si se confirma, hay que: actualizar CLAUDE.md, cifrar la cédula y guardar además un **hash con sal fija** (índice ciego)
+con restricción de unicidad, porque una columna cifrada no se puede comparar; y aclarar qué pasa con menores sin cédula.

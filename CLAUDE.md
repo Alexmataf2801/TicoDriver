@@ -108,7 +108,12 @@ Reglas permanentes para trabajar en este repositorio. El detalle completo del pr
 - Unitarias (xUnit + **Shouldly**) para `Domain` y `Application`. Integración con Testcontainers (SQL Server real, indicando siempre la imagen explícita en `MsSqlBuilder`). Pruebas de arquitectura con **NetArchTest.eNhancedEdition**. E2E con Playwright para registro, login, pago y cancelación. Frontend con Vitest y Testing Library.
 - Cobertura orientativa: 80% en `Domain` y `Application`; flujos de pago y autenticación cubiertos al 100%.
 - Pull requests pequeños, ramas cortas, commits convencionales (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
-- **Subir a GitHub:** cuando un cambio sea relevante (una tarea del plan, una funcionalidad o una decisión importante), esté probado y las pruebas pasen, hacer commit y subirlo (`git push`) a la rama de trabajo en GitHub sin esperar a que se pida. Si algo falla o no se pudo probar, no se sube. Esto no autoriza a hacer merge a `main`, forzar el push (`--force`) ni subir secretos.
+- **Subir a GitHub (sin pull requests):** el dueño no aprueba PRs. Cuando un cambio sea relevante (una tarea del plan, una funcionalidad o una decisión importante), Claude lo integra a `main` y lo sube directamente, sin esperar a que se pida, pero solo después de verificar él mismo que es correcto:
+  1. `dotnet build` termina sin warnings y `dotnet test` pasa completo.
+  2. Revisó el diff completo: no hay secretos, datos personales, archivos de build ni cambios fuera del alcance de la tarea.
+  3. `dotnet list package --vulnerable` no reporta nada nuevo, y los paquetes nuevos tienen licencia permitida.
+  4. Si toca pagos, autenticación, migraciones o datos personales, es **riesgo alto**: no se integra hasta que el dueño lo revise.
+  Si algo falla o no se pudo probar, no se sube. Nunca usar `--force` ni reescribir historia publicada. Se sube con commits convencionales y se informa al dueño qué se subió.
 - Migraciones de BD solo desde CI/CD, nunca a mano en producción.
 - Si un cambio es grande o puede tener un impacto amplio, pedir confirmación humana antes de aplicarlo.
 

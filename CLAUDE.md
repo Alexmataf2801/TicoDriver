@@ -57,7 +57,8 @@ Reglas permanentes para trabajar en este repositorio. El detalle completo del pr
 
 - **Nunca** escribir secretos, claves ni contraseñas reales en el repo ni en `appsettings`. Usar variables, user-secrets y Azure Key Vault.
 - **Nunca** almacenar datos de tarjeta. Usar solo el checkout o enlace de pago de Tilopay.
-- Cifrar a nivel de columna la identificación (cédula, DIMEX, pasaporte), el teléfono y otros datos personales. Pedir solo lo necesario; la identificación se pide **al pagar**, no al registrarse.
+- Cifrar a nivel de columna la identificación (cédula, DIMEX, pasaporte), el teléfono y otros datos personales. Pedir solo lo necesario.
+- **Identificación al registrarse (decisión del dueño):** se pide al crear la cuenta para evitar cuentas duplicadas y filtrar a quien no deba usar el sistema. Se guarda cifrada y, aparte, un **hash con clave secreta** (índice ciego, la clave va en Key Vault) con restricción de unicidad, porque una columna cifrada no se puede comparar. Nunca va en logs ni en el JWT. El registro de menores sigue bloqueado hasta que el dueño defina el consentimiento.
 - Validar toda entrada en backend. EF Core parametrizado; nada de SQL concatenado.
 - Autenticación: ASP.NET Core Identity, JWT de vida corta (10 a 15 min) y refresh tokens rotativos. MFA obligatorio para administradores.
 - **Una persona por cuenta:** 1 sesión activa a la vez, máximo 2 o 3 dispositivos y verificación por correo o código ante patrones raros. **No bloquear por IP.**

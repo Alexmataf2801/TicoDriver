@@ -19,6 +19,8 @@ erDiagram
         string Email
         string PasswordHash
         string FullName
+        string IdentificationEncrypted
+        string IdentificationHash
         bool EmailConfirmed
         datetime CreatedAt
     }
@@ -36,8 +38,8 @@ erDiagram
         datetime LastSeenAt
     }
 ```
-La tabla de usuarios la define ASP.NET Core Identity; arriba solo van los campos propios. La cédula no se pide
-al registrarse, sino al pagar, y vive en `billing`. Máximo 2 o 3 dispositivos y 1 sesión activa.
+La tabla de usuarios la define ASP.NET Core Identity; arriba solo van los campos propios. La cédula se pide
+al registrarse y vive aquí (ver la decisión al final). Máximo 2 o 3 dispositivos y 1 sesión activa.
 
 ## Esquema `billing`
 ```mermaid
@@ -48,7 +50,6 @@ erDiagram
     Customer {
         guid Id
         guid UserId
-        string IdentificationEncrypted
         string PhoneEncrypted
     }
     Subscription {
@@ -141,8 +142,8 @@ es borrador, revisado o validado: solo lo validado se publica. La respuesta corr
 `EmailMessage` (destinatario, plantilla, estado, fecha de envío) y `OutboxMessage` para los eventos entre módulos.
 Cada módulo tendrá su propia tabla `OutboxMessage` en su esquema.
 
-## Pendiente de decisión del dueño: cédula al registrarse
-El dueño quiere pedir la identificación **al registrarse** para evitar cuentas duplicadas (es única por persona).
-CLAUDE.md §5 dice lo contrario: se pide al pagar, y solo lo necesario (Ley 8968). Hasta confirmar, el modelo sigue como está.
-Si se confirma, hay que: actualizar CLAUDE.md, cifrar la cédula y guardar además un **hash con sal fija** (índice ciego)
-con restricción de unicidad, porque una columna cifrada no se puede comparar; y aclarar qué pasa con menores sin cédula.
+## Decisión del dueño: cédula al registrarse
+La identificación se pide **al registrarse** para evitar cuentas duplicadas (CLAUDE.md §5 actualizado). Por eso vive en
+`identity.User`, no en `billing.Customer`: `IdentificationEncrypted` (cifrada) e `IdentificationHash` (hash con clave
+secreta, índice ciego con restricción de unicidad). `billing` solo recibe el `UserId` y, si la factura la necesita, pide
+la identificación por `Identity.Contracts`. Pendiente: qué pasa con menores (consentimiento aún sin definir).

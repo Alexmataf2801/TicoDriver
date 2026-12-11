@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NetArchTest.eNhancedEdition" Version="1.4.5" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Referenced only so their assemblies are copied next to the tests and can be loaded by name. -->
+    <ProjectReference Include="../../src/BuildingBlocks/TicoDriver.BuildingBlocks/TicoDriver.BuildingBlocks.csproj" />
+    <ProjectReference Include="../../src/Modules/Identity/TicoDriver.Identity.Domain/TicoDriver.Identity.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Identity/TicoDriver.Identity.Application/TicoDriver.Identity.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Identity/TicoDriver.Identity.Infrastructure/TicoDriver.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Identity/TicoDriver.Identity.Contracts/TicoDriver.Identity.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Billing/TicoDriver.Billing.Domain/TicoDriver.Billing.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Billing/TicoDriver.Billing.Application/TicoDriver.Billing.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Billing/TicoDriver.Billing.Infrastructure/TicoDriver.Billing.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Billing/TicoDriver.Billing.Contracts/TicoDriver.Billing.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Core/TicoDriver.Core.Domain/TicoDriver.Core.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Core/TicoDriver.Core.Application/TicoDriver.Core.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Core/TicoDriver.Core.Infrastructure/TicoDriver.Core.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Core/TicoDriver.Core.Contracts/TicoDriver.Core.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Notifications/TicoDriver.Notifications.Domain/TicoDriver.Notifications.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Notifications/TicoDriver.Notifications.Application/TicoDriver.Notifications.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Notifications/TicoDriver.Notifications.Infrastructure/TicoDriver.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Notifications/TicoDriver.Notifications.Contracts/TicoDriver.Notifications.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

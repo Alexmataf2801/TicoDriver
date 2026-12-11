@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/TicoDriver.BuildingBlocks/TicoDriver.BuildingBlocks.csproj" />
+    <ProjectReference Include="../../Modules/Identity/TicoDriver.Identity.Application/TicoDriver.Identity.Application.csproj" />
+    <ProjectReference Include="../../Modules/Identity/TicoDriver.Identity.Infrastructure/TicoDriver.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Billing/TicoDriver.Billing.Application/TicoDriver.Billing.Application.csproj" />
+    <ProjectReference Include="../../Modules/Billing/TicoDriver.Billing.Infrastructure/TicoDriver.Billing.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Core/TicoDriver.Core.Application/TicoDriver.Core.Application.csproj" />
+    <ProjectReference Include="../../Modules/Core/TicoDriver.Core.Infrastructure/TicoDriver.Core.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Notifications/TicoDriver.Notifications.Application/TicoDriver.Notifications.Application.csproj" />
+    <ProjectReference Include="../../Modules/Notifications/TicoDriver.Notifications.Infrastructure/TicoDriver.Notifications.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

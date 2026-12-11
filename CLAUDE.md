@@ -108,6 +108,7 @@ Reglas permanentes para trabajar en este repositorio. El detalle completo del pr
 - Unitarias (xUnit + **Shouldly**) para `Domain` y `Application`. Integración con Testcontainers (SQL Server real, indicando siempre la imagen explícita en `MsSqlBuilder`). Pruebas de arquitectura con **NetArchTest.eNhancedEdition**. E2E con Playwright para registro, login, pago y cancelación. Frontend con Vitest y Testing Library.
 - Cobertura orientativa: 80% en `Domain` y `Application`; flujos de pago y autenticación cubiertos al 100%.
 - Pull requests pequeños, ramas cortas, commits convencionales (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+- **Subir a GitHub:** cuando un cambio sea relevante (una tarea del plan, una funcionalidad o una decisión importante), esté probado y las pruebas pasen, hacer commit y subirlo (`git push`) a la rama de trabajo en GitHub sin esperar a que se pida. Si algo falla o no se pudo probar, no se sube. Esto no autoriza a hacer merge a `main`, forzar el push (`--force`) ni subir secretos.
 - Migraciones de BD solo desde CI/CD, nunca a mano en producción.
 - Si un cambio es grande o puede tener un impacto amplio, pedir confirmación humana antes de aplicarlo.
 
